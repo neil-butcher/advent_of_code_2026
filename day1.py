@@ -1,5 +1,6 @@
 from tools.utilities import *
 from collections import Counter
+from math import prod
 
 #with open('data/day01_test.txt', 'r') as file:
 with open('data/day01.txt', 'r') as file:
@@ -7,23 +8,18 @@ with open('data/day01.txt', 'r') as file:
 
 lines = string.splitlines()
 
-print(lines)
 
 ints = [int(l) for l in lines]
 
 c = Counter(ints)
 
-d= c.most_common()
+d= items = [i[0] for i in c.most_common()]
 
-print()
 
-print(c.most_common(3))
-
-res1 = d[0][0]*d[1][0]*d[2][0]
+res1 = math.prod(d[:3])
 
 print(f"result part 1: {res1}")
-d.reverse()
 
-res2 = d[0][0]*d[1][0]*d[2][0]
+res2 =  math.prod(d[-3:])
 
 print(f"result part 2: {res2}")
