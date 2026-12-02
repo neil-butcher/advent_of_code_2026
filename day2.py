@@ -1,4 +1,4 @@
-from collections  import Counter
+
 
 #with open('data/day02_test.txt', 'r') as file:
 with open('data/day02.txt', 'r') as file:
@@ -19,9 +19,10 @@ res1 = current_position
 
 print(f"result part 1: {res1}")
 
-c =Counter(string)
+#each step to the same colour costs 6 
+#each step to the furthest new colour costs 1 less
+#we transition to a new colour 5 times (assume all colours used)
 
-
-res2 = (6*c['r']-1+6*c['v']-1+6*c['b']-1+6*c['g']-1+6*c['y']-1+6*c['o'])
+res2 = 6*len(string)-5
 
 print(f"result part 2: {res2}")
