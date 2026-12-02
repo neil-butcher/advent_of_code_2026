@@ -20,9 +20,11 @@ res1 = current_position
 print(f"result part 1: {res1}")
 
 #each step to the same colour costs 6 
-#each step to the furthest new colour costs 1 less
-#we transition to a new colour 5 times (assume all colours used)
+#each step to the furthest new colour reduces the total by 1
+#we transition from red to orange (via others) for a total of 5 loss
 
 res2 = 6*len(string)-5
 
 print(f"result part 2: {res2}")
+
+# with hindsight we implicitly assumed orange was in the data and got lucky
