@@ -25,22 +25,17 @@ res2 = 0
 for i,t1 in enumerate(trees_list):
     for j in range(i+1, len(trees)):
         t2= trees_list[j]
-        for k in range(j+1, len(trees)):
-            t3= trees_list[k]
-            d12 = (t1[0]-t2[0],t1[1]-t2[1])
-            d13 = (t1[0]-t3[0],t1[1]-t3[1])
-            t4 = (t2[0]-d13[0],t2[1]-d13[1])
-            if t4 in trees:
-                if d12[0]==d13[1]==0 and d12[1]==d13[0]:
-                    res1 += 1
-                if d12[0]==-d13[1] and d12[1]==d13[0]:
-                    res2 += 1
-                if d12[0]==d13[1] and d12[1]==-d13[0]:
-                    res2 += 1
+        d12 = (t1[0]-t2[0],t1[1]-t2[1])
+        t3 = (t1[0]-d12[1], t1[1]+d12[0])
+        t4 = (t3[0]-d12[0],t3[1]-d12[1])
+        if t3 in trees and t4 in trees:
+            if d12[0]== 0 or d12[1] == 0:
+                res1 += 1
+            res2 += 1
 
-
+res1 //= 2
+res2 //= 2
 
 print(f"result part 1: {res1}")
-
 
 print(f"result part 2: {res2}")
