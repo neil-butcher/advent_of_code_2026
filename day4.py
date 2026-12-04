@@ -11,30 +11,28 @@ colours ='roygbv'
 
 
 def instructions_needed(pattern):
-    for i in range(1,len(pattern)+1):
+    for interval in range(1,len(pattern)+1):
         i_works = True
-        for j in range(i):
-            c = pattern[j::i]
+        for offset in range(interval):
+            c = pattern[offset::interval]
             cs =set(c)
-            try:
-                cs.remove('?')
-            except:
-                pass
+            cs.discard('?')
             if len(cs) > 1:
                 i_works=False
+                break
         if i_works:
-            return i
+            return interval
     raise Exception("nothing works")
                 
 res1 = 0
 
-for i in lines:
-    res1+=instructions_needed(i)
+for l in lines:
+    res1 += instructions_needed(l)
 
 
 print(f"result part 1: {res1}")
 
-s1 = ''.join(lines)
-res2 = instructions_needed(s1)
+part2string = ''.join(lines)
+res2 = instructions_needed(part2string)
 
 print(f"result part 2: {res2}")
