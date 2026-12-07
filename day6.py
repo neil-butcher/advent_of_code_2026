@@ -1,6 +1,5 @@
 from tools.utilities import *
-from collections import Counter, defaultdict
-from tools.pathfinding import dijkstra
+from collections import defaultdict
 
 use_test = False
 filename = 'data/day06_test.txt' if use_test else 'data/day06.txt'
@@ -84,6 +83,7 @@ def unfilled_side(n):
 
 center_node = 1352
 
+#some trial and error on the order of what had to be opposite
 for n, d in zip(connections[center_node], udlr):
     positions[n]= d
     filled_positions[d] = n
@@ -144,6 +144,7 @@ locations = (47,30),(29,59),(56,35)
 result_node = 2026
 
 
+#some trial and error on the transformation here
 ps = [positions[a] for a in [1,2,3,2026]]
 print(ps)
 ps = [(p[0],-p[1]) for p in ps]
