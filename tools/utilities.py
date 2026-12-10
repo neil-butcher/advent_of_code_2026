@@ -10,5 +10,7 @@ def int_lists(strings: list[str]) -> list[list[int]]:
         for s in strings
     ]
 
+
+udlr = [(0,1), (0,-1), (-1,0), (1,0)]
 import math
 from functools import reduce
