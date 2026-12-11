@@ -33,7 +33,6 @@ res1 = solve(2026, lines)
 
 print(f"result part 1: {res1}")
 
-from tools.dfs import count_paths_dag, dfs
 
 
 class Range:
